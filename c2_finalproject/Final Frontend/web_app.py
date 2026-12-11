@@ -431,18 +431,47 @@ class ClimatePipelineEngine:
             return DecisionTreeCCPClassifier(random_state=42)
         raise ValueError(f"Unsupported algorithm: {algorithm}")
 
+    def _retrain_proposed_models(self):
+        if self.df is None:
+            default_path = os.path.join(DATASET_DIR, "cross_lingual_weather_advisories.csv")
+            if not os.path.exists(default_path):
+                raise FileNotFoundError("Default dataset not found for automatic retraining.")
+            self.df = _read_csv_flexible(default_path)
+            self.dataset_name = "cross_lingual_weather_advisories.csv"
+        if not self.X_texts or not self.Y_dict:
+            self._run_preprocess_sync()
+        if not self.features_dict or not self.labels_dict:
+            self._run_features_sync()
+        self._run_classifier_sync("Proposed")
+
     def ensure_proposed_models_loaded(self):
         models = {}
         encoders = {}
         for target_name in TARGET_COLS:
+            mdl = self.trained_models.get(f"{target_name}_Proposed")
             mdl_path = os.path.join(MODEL_DIR, f"MPNet_{target_name}_Proposed_model.pkl")
             lbl_path = os.path.join(MODEL_DIR, f"labels_{target_name}.npy")
-            if not os.path.exists(mdl_path) or not os.path.exists(lbl_path):
-                raise FileNotFoundError(
-                    f"Trained Proposed DTCCP model for '{target_name}' was not found. "
-                    "Please run the Quick Examiner Pipeline or train Proposed DTCCP first."
-                )
-            models[target_name] = joblib.load(mdl_path)
+            if mdl is None:
+                if not os.path.exists(mdl_path) or not os.path.exists(lbl_path):
+                    raise FileNotFoundError(
+                        f"Trained Proposed DTCCP model for '{target_name}' was not found. "
+                        "Please run the Quick Examiner Pipeline or train Proposed DTCCP first."
+                    )
+                try:
+                    mdl = joblib.load(mdl_path)
+                except Exception as load_exc:
+                    self.log(
+                        f"[WARN] Cached Proposed model for '{target_name}' could not be loaded "
+                        f"({load_exc}); retraining automatically..."
+                    )
+                    self._retrain_proposed_models()
+                    mdl = self.trained_models.get(f"{target_name}_Proposed")
+                    if mdl is None:
+                        raise RuntimeError(
+                            f"Failed to load or retrain Proposed DTCCP model for '{target_name}': {load_exc}"
+                        ) from load_exc
+                self.trained_models[f"{target_name}_Proposed"] = mdl
+            models[target_name] = mdl
             encoders[target_name] = list(np.load(lbl_path, allow_pickle=True))
         return models, encoders
 
@@ -514,10 +543,19 @@ class ClimatePipelineEngine:
             )
 
             model_path = os.path.join(MODEL_DIR, f"MPNet_{target_name}_{algorithm}_model.pkl")
+            mdl = None
             if os.path.exists(model_path):
-                mdl = joblib.load(model_path)
-                self.log(f"[LOADED] {display_names[algorithm]} for '{target_name}'")
-            else:
+                try:
+                    mdl = joblib.load(model_path)
+                    self.log(f"[LOADED] {display_names[algorithm]} for '{target_name}'")
+                except Exception as load_exc:
+                    self.log(
+                        f"[WARN] Cached {display_names[algorithm]} for '{target_name}' could not be loaded "
+                        f"({load_exc}); retraining..."
+                    )
+                    mdl = None
+
+            if mdl is None:
                 mdl = self.build_classifier(algorithm)
                 mdl.fit(X_train, y_train)
                 joblib.dump(mdl, model_path, compress=("lzma", 3))
