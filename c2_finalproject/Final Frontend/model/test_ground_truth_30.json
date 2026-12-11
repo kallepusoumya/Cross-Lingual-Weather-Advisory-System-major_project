@@ -1,0 +1,152 @@
+[
+  {
+    "Advisory_ID": "CLIM-1428",
+    "Weather Event Type": "Cold Wave",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-0816",
+    "Weather Event Type": "Heatwave",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-1224",
+    "Weather Event Type": "Thunderstorm",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-0918",
+    "Weather Event Type": "Heatwave",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-0509",
+    "Weather Event Type": "Flood",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-0510",
+    "Weather Event Type": "Flood",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-1529",
+    "Weather Event Type": "Cold Wave",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-1325",
+    "Weather Event Type": "Cold Wave",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0713",
+    "Weather Event Type": "Heatwave",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0101",
+    "Weather Event Type": "Cyclone",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0305",
+    "Weather Event Type": "Cyclone",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-0917",
+    "Weather Event Type": "Heatwave",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-0306",
+    "Weather Event Type": "Cyclone",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-0714",
+    "Weather Event Type": "Heatwave",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0612",
+    "Weather Event Type": "Flood",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-1223",
+    "Weather Event Type": "Thunderstorm",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-0102",
+    "Weather Event Type": "Cyclone",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0203",
+    "Weather Event Type": "Cyclone",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-1326",
+    "Weather Event Type": "Cold Wave",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0204",
+    "Weather Event Type": "Cyclone",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-1122",
+    "Weather Event Type": "Thunderstorm",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-1427",
+    "Weather Event Type": "Cold Wave",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-1019",
+    "Weather Event Type": "Thunderstorm",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-1530",
+    "Weather Event Type": "Cold Wave",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-1121",
+    "Weather Event Type": "Thunderstorm",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-0408",
+    "Weather Event Type": "Flood",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0611",
+    "Weather Event Type": "Flood",
+    "Severity": "Extreme"
+  },
+  {
+    "Advisory_ID": "CLIM-0815",
+    "Weather Event Type": "Heatwave",
+    "Severity": "Severe"
+  },
+  {
+    "Advisory_ID": "CLIM-1020",
+    "Weather Event Type": "Thunderstorm",
+    "Severity": "Moderate"
+  },
+  {
+    "Advisory_ID": "CLIM-0407",
+    "Weather Event Type": "Flood",
+    "Severity": "Moderate"
+  }
+]

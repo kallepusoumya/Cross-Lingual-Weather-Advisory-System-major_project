@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meteo Intelligence • AI-Powered Cross-Lingual Climatological Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Clean Academic & Engineering Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="dot-pattern"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Command Bar -->
+    <header class="topbar glass">
+      <div class="brand-wrap">
+        <button id="btn-mobile-menu" class="icon-btn mobile-only hidden" type="button" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <span class="radar-ring"></span>
+            <span class="radar-dot"></span>
+          </div>
+          <div>
+            <h1>METEO INTELLIGENCE <span class="ai-tag">AI</span></h1>
+            <p class="subtitle">Cross-Lingual Climatological Advisory &amp; Severe Weather Identification</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="status-pill" class="pill status-pill idle">
+          <span class="status-dot"></span>
+          <span id="status-text">System Ready</span>
+        </div>
+
+        <div id="db-pill" class="pill db-pill" title="MongoDB Persistence Status">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          <span id="db-text">MongoDB: connecting...</span>
+        </div>
+
+        <button id="btn-sound-toggle" class="icon-btn sound-toggle active" type="button" title="Toggle UI &amp; Weather Sound Effects" aria-label="Toggle Sound Effects">
+          <span class="eq-bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="btn-label-sm" id="sound-label">SFX On</span>
+        </button>
+
+        <button id="btn-theme-toggle" class="icon-btn theme-toggle" type="button" title="Switch Dark / Light Theme" aria-label="Toggle Theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <div id="user-pill" class="pill user-pill hidden">
+          <span class="user-avatar-dot"></span>
+          <span id="user-badge-text">Signed In</span>
+          <button id="btn-logout" class="btn btn-xs btn-danger-soft" type="button">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Professional AI Landing Page & Auth Gate -->
+    <main id="auth-view" class="auth-view">
+      <div class="auth-hero">
+        <section class="auth-intro glass reveal-up">
+          <div class="hero-badge-row">
+            <span class="eyebrow">
+              <span class="pulse-dot"></span>
+              NEXT-GEN WEATHER INTELLIGENCE &amp; XAI
+            </span>
+            <span class="version-chip">MPNet + DTCCP v2.0</span>
+          </div>
+
+          <h2 class="hero-title">
+            Real-Time <span class="gradient-text">Multilingual</span> Severe Weather Command Center
+          </h2>
+          <p class="hero-desc">
+            Transform cross-lingual meteorological bulletins into actionable intelligence using
+            MPNet transformer embeddings, Decision Tree CCP (DTCCP) classification, Gemini XAI
+            verification, and live geo-spatial radar telemetry.
+          </p>
+
+          <!-- Live Backend Telemetry Strip on Landing Page -->
+          <div class="hero-live-stats" id="hero-live-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-label">Dataset Advisories</span>
+              <strong class="hero-stat-val" id="hero-stat-rows">—</strong>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Mean Temp</span>
+              <strong class="hero-stat-val" id="hero-stat-temp">—</strong>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Mean Wind</span>
+              <strong class="hero-stat-val" id="hero-stat-wind">—</strong>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-label">Supported Languages</span>
+              <strong class="hero-stat-val" id="hero-stat-langs">7+</strong>
+            </div>
+          </div>
+
+          <div class="demo-banner">
+            <div class="demo-banner-copy">
+              <strong>Examiner Quick Access</strong>
+              <span>Skip manual registration and launch directly into the live AI dashboard.</span>
+            </div>
+            <div class="demo-actions">
+              <button id="btn-demo-admin" class="btn btn-cyan btn-shine" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                1-Click Examiner Demo (Admin)
+              </button>
+              <button id="btn-demo-analyst" class="btn btn-emerald" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                1-Click Analyst Demo
+              </button>
+            </div>
+          </div>
+
+          <div class="role-cards">
+            <div class="role-card">
+              <div class="role-card-head">
+                <span class="role-icon cyan">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                <h3>Climatology Administrator</h3>
+              </div>
+              <p>Upload datasets, preprocess multilingual advisories, extract MPNet features, and benchmark RFC, MNB, SVC &amp; Proposed DTCCP.</p>
+              <div class="role-actions">
+                <button class="btn btn-sm btn-outline open-auth-btn" data-mode="login" data-role="Climatology Administrator" type="button">Admin Sign In</button>
+                <button class="btn btn-sm btn-outline open-auth-btn" data-mode="signup" data-role="Climatology Administrator" type="button">Create Admin</button>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-card-head">
+                <span class="role-icon emerald">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+                <h3>Weather Advisory Analyst</h3>
+              </div>
+              <p>Analyze live weather reports in 7+ languages, run 10 built-in test cases, and export batch CSV predictions.</p>
+              <div class="role-actions">
+                <button class="btn btn-sm btn-outline open-auth-btn" data-mode="login" data-role="Weather Advisory Analyst" type="button">Analyst Sign In</button>
+                <button class="btn btn-sm btn-outline open-auth-btn" data-mode="signup" data-role="Weather Advisory Analyst" type="button">Create Analyst</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="auth-form-card glass reveal-up delay-1">
+          <div class="auth-card-header">
+            <span class="auth-card-kicker">COMMAND CENTER ACCESS</span>
+            <h3>Authenticate Session</h3>
+          </div>
+          <div class="auth-tabs">
+            <button id="tab-auth-login" class="auth-tab active" type="button">Sign In</button>
+            <button id="tab-auth-signup" class="auth-tab" type="button">Create Account</button>
+          </div>
+
+          <form id="auth-form" class="auth-form">
+            <div class="form-group">
+              <label for="auth-role">Operational Role</label>
+              <select id="auth-role" required></select>
+            </div>
+
+            <div id="signup-only-fields" class="signup-fields hidden">
+              <div class="form-group">
+                <label for="auth-fullname">Full Name</label>
+                <input id="auth-fullname" type="text" placeholder="Dr. Ananya Rao" />
+              </div>
+              <div class="form-group">
+                <label for="auth-email">Email Address</label>
+                <input id="auth-email" type="email" placeholder="ananya@climatehub.org" />
+              </div>
+              <div class="form-group">
+                <label for="auth-agency">Meteorological Agency</label>
+                <select id="auth-agency"></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-username">Username</label>
+              <input id="auth-username" type="text" placeholder="Enter username" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="auth-station">Station / Region</label>
+                <select id="auth-station" required></select>
+              </div>
+              <div class="form-group">
+                <label for="auth-language">Language</label>
+                <select id="auth-language" required></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="auth-password">Password</label>
+              <div class="password-wrap">
+                <input id="auth-password" type="password" placeholder="Enter password" required />
+                <button id="toggle-password" class="btn-icon-inline" type="button" title="Show/Hide Password" aria-label="Toggle Password Visibility">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <button id="auth-submit-btn" class="btn btn-cyan btn-block btn-shine" type="submit">
+              Sign In to Command Center
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <!-- AI Capabilities Showcase Grid -->
+      <section class="landing-features reveal-up delay-2">
+        <div class="feature-card glass">
+          <div class="feature-icon cyan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14H8a4 4 0 0 0-4 4v2h16v-2a4 4 0 0 0-4-4z"/></svg>
+          </div>
+          <h4>MPNet Cross-Lingual NLP</h4>
+          <p>768-dimensional semantic embeddings encode English, Hindi, Telugu, Spanish, French, Tamil &amp; Arabic advisories.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon emerald">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Proposed DTCCP Engine</h4>
+          <p>Cost-complexity pruned Decision Tree architecture benchmarked live against RFC, MNB, and SVC baselines.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon violet">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h4>Gemini XAI Verification</h4>
+          <p>Explainable AI cross-verification with human-readable safety advisories and ground-truth accuracy auditing.</p>
+        </div>
+        <div class="feature-card glass">
+          <div class="feature-icon amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h4>Live Geo-Radar &amp; Sound</h4>
+          <p>Interactive India, USA, and Global storm tracking maps with real-time particle simulations and synthesized audio alerts.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Main Workspace Dashboard -->
+    <main id="workspace-view" class="workspace-view hidden">
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+      <!-- Modern Sidebar Navigation & Pipeline Controls -->
+      <aside id="app-sidebar" class="sidebar glass">
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Workspace Views</div>
+          <nav class="sidebar-nav" aria-label="Primary Workspace Navigation">
+            <button class="sidebar-nav-btn active" data-tab="tab-radar" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>Radar &amp; Telemetry</span>
+            </button>
+            <button class="sidebar-nav-btn" data-tab="tab-dataset" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>Dataset Analytics</span>
+            </button>
+            <button class="sidebar-nav-btn" data-tab="tab-eda" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+              <span>EDA &amp; NLP Insights</span>
+            </button>
+            <button class="sidebar-nav-btn" data-tab="tab-metrics" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>Model Metrics</span>
+            </button>
+            <button class="sidebar-nav-btn" data-tab="tab-predict" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Live &amp; Batch Predict</span>
+            </button>
+            <button class="sidebar-nav-btn" data-tab="tab-console" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Console &amp; Logs</span>
+            </button>
+          </nav>
+        </div>
+
+        <div id="admin-controls" class="sidebar-group hidden">
+          <div class="sidebar-heading">Examiner Fast Track</div>
+          <button id="btn-quick-demo" class="btn btn-glow btn-sidebar btn-shine" type="button">
+            <span>⚡</span> Run Full Pipeline (1-Click)
+          </button>
+
+          <div class="sidebar-heading">Dataset &amp; NLP</div>
+          <button id="btn-load-default" class="btn btn-dark-sky btn-sidebar" type="button">
+            <span>📂</span> Load Default Dataset
+          </button>
+          <label class="btn btn-outline btn-sidebar file-btn">
+            <span>⬆️</span> Upload Custom CSV
+            <input id="input-admin-csv" type="file" accept=".csv" hidden />
+          </label>
+          <button id="btn-preprocess" class="btn btn-dark-emerald btn-sidebar" type="button">
+            <span>🧹</span> 1. Preprocess &amp; Encode
+          </button>
+          <button id="btn-eda" class="btn btn-dark-amber btn-sidebar" type="button">
+            <span>📊</span> 2. EDA &amp; NLP Insights
+          </button>
+          <button id="btn-features" class="btn btn-dark-violet btn-sidebar" type="button">
+            <span>🧠</span> 3. Extract MPNet Features
+          </button>
+
+          <div class="sidebar-heading">Classifiers</div>
+          <button class="btn btn-outline btn-sidebar train-btn" data-alg="RFC" type="button">
+            <span>🌲</span> Run RFC Classifier
+          </button>
+          <button class="btn btn-outline btn-sidebar train-btn" data-alg="MNB" type="button">
+            <span>📐</span> Run MNB Classifier
+          </button>
+          <button class="btn btn-outline btn-sidebar train-btn" data-alg="SVC" type="button">
+            <span>📈</span> Run SVC Classifier
+          </button>
+          <button class="btn btn-cyan btn-sidebar train-btn" data-alg="Proposed" type="button">
+            <span>✨</span> Run Proposed DTCCP
+          </button>
+          <button id="btn-compare" class="btn btn-emerald btn-sidebar" type="button">
+            <span>🏆</span> Compare &amp; Export
+          </button>
+        </div>
+
+        <div id="analyst-controls" class="sidebar-group">
+          <div class="sidebar-heading">Advisory Prediction</div>
+          <button id="btn-go-live" class="btn btn-cyan btn-sidebar" type="button">
+            <span>💬</span> Live Multilingual Input
+          </button>
+          <button id="btn-run-test-cases" class="btn btn-emerald btn-sidebar" type="button">
+            <span>🧪</span> Run 10 Built-In Test Cases
+          </button>
+          <label class="btn btn-outline btn-sidebar file-btn">
+            <span>📄</span> Batch Predict CSV
+            <input id="input-predict-csv" type="file" accept=".csv" hidden />
+          </label>
+          <button id="btn-refresh-logs" class="btn btn-outline btn-sidebar" type="button">
+            <span>📜</span> Console &amp; Audit Logs
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Command Content -->
+      <section class="content-area">
+        <!-- Top Tab Bar (Quick Switcher) -->
+        <nav class="tab-bar glass" role="tablist">
+          <button class="tab-btn active" data-tab="tab-radar" type="button">🛰️ Radar &amp; Telemetry</button>
+          <button class="tab-btn" data-tab="tab-dataset" type="button">📊 Dataset Analytics</button>
+          <button class="tab-btn" data-tab="tab-eda" type="button">🔤 EDA &amp; NLP</button>
+          <button class="tab-btn" data-tab="tab-metrics" type="button">🏆 Model Metrics</button>
+          <button class="tab-btn" data-tab="tab-predict" type="button">⚡ Live &amp; Batch Predict</button>
+          <button class="tab-btn" data-tab="tab-console" type="button">🖥️ Console &amp; Logs</button>
+        </nav>
+
+        <!-- TAB 0: Radar & Telemetry Command Center -->
+        <div id="tab-radar" class="tab-panel active">
+          <!-- Top Stat Cards Strip -->
+          <div class="stat-cards-row">
+            <div class="stat-card glass">
+              <div class="stat-card-top">
+                <span class="stat-label">Dataset Records</span>
+                <span class="stat-icon cyan">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+              </div>
+              <strong id="kpi-records" class="stat-value">0 rows</strong>
+              <span class="stat-foot" id="kpi-dataset-name">Active corpus</span>
+            </div>
+
+            <div class="stat-card glass">
+              <div class="stat-card-top">
+                <span class="stat-label">Pipeline Stage</span>
+                <span class="stat-icon violet">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </span>
+              </div>
+              <strong id="kpi-stage" class="stat-value">Ready</strong>
+              <span class="stat-foot">MPNet + DTCCP Workflow</span>
+            </div>
+
+            <div class="stat-card glass">
+              <div class="stat-card-top">
+                <span class="stat-label">Best Model Accuracy</span>
+                <span class="stat-icon emerald">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+              </div>
+              <strong id="kpi-accuracy" class="stat-value text-cyan">—</strong>
+              <span class="stat-foot">Cross-validated peak</span>
+            </div>
+
+            <div class="stat-card glass">
+              <div class="stat-card-top">
+                <span class="stat-label">MongoDB Audit Logs</span>
+                <span class="stat-icon amber">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+              </div>
+              <strong id="kpi-logs" class="stat-value">0</strong>
+              <span class="stat-foot">Persisted predictions</span>
+            </div>
+          </div>
+
+          <div class="radar-grid">
+            <!-- Interactive Radar Map -->
+            <div class="card glass radar-card">
+              <div class="panel-header compact">
+                <div>
+                  <h2>Live Regional &amp; Global Climate Radar</h2>
+                  <p class="muted">Switch between India, USA &amp; Global area maps with live storm animations</p>
+                </div>
+                <div class="radar-controls-wrap">
+                  <div class="map-scope-group" id="radar-scope-group">
+                    <button class="scope-btn active" data-scope="india" type="button">🇮🇳 India</button>
+                    <button class="scope-btn" data-scope="usa" type="button">🇺🇸 USA</button>
+                    <button class="scope-btn" data-scope="global" type="button">🌍 Global</button>
+                  </div>
+                  <div class="layer-toggles">
+                    <button class="layer-btn active" data-layer="radar" type="button">Radar Sweep</button>
+                    <button class="layer-btn active" data-layer="wind" type="button">Wind Flow</button>
+                    <button class="layer-btn active" data-layer="storms" type="button">Storm Cells</button>
+                  </div>
+                </div>
+              </div>
+              <div class="radar-canvas-wrap">
+                <canvas id="radar-canvas" width="820" height="390"></canvas>
+                <div id="radar-station-popup" class="station-popup glass">
+                  <div class="popup-head">
+                    <span class="badge badge-extreme">ACTIVE ALERT</span>
+                    <strong id="popup-station-name">Odisha Coast, India</strong>
+                  </div>
+                  <div id="popup-station-meta" class="popup-meta">
+                    Cyclone (Extreme) • Pressure: 982 hPa • Wind: 138 km/h
+                  </div>
+                </div>
+              </div>
+              <div class="climate-preview-bar">
+                <span class="chip-label">Simulate Climate:</span>
+                <button class="climate-pill active" data-climate="Cyclone" type="button">🌀 Cyclone</button>
+                <button class="climate-pill" data-climate="Heatwave" type="button">☀️ Heatwave</button>
+                <button class="climate-pill" data-climate="Rain" type="button">🌧️ Rain</button>
+                <button class="climate-pill" data-climate="Flood" type="button">🌊 Flood</button>
+                <button class="climate-pill" data-climate="Thunderstorm" type="button">⚡ Thunderstorm</button>
+                <button class="climate-pill" data-climate="Snow" type="button">🌨️ Snow</button>
+                <button class="climate-pill" data-climate="Cold Wave" type="button">❄️ Cold Wave</button>
+              </div>
+            </div>
+
+            <!-- Right Summary & Alerts Panel -->
+            <div class="card glass alerts-card">
+              <div class="alerts-card-head">
+                <h3>Storm &amp; Telemetry Feed</h3>
+                <span class="live-badge"><span class="pulse-dot"></span> LIVE</span>
+              </div>
+
+              <div class="alert-list" id="radar-alert-list">
+                <div class="alert-item extreme">
+                  <span class="alert-dot"></span>
+                  <div>
+                    <strong>Cyclone Warning — Tropical Hub</strong>
+                    <p>Sustained 135 km/h winds • Coastal surge advisory</p>
+                  </div>
+                </div>
+                <div class="alert-item severe">
+                  <span class="alert-dot"></span>
+                  <div>
+                    <strong>Heatwave Watch — Inland Synoptic</strong>
+                    <p>Peak 45.8°C • Cross-lingual alerts active</p>
+                  </div>
+                </div>
+                <div class="alert-item moderate">
+                  <span class="alert-dot"></span>
+                  <div>
+                    <strong>Flood Advisory — Coastal Observatory</strong>
+                    <p>Heavy monsoon rainfall • 112 mm/24h</p>
+                  </div>
+                </div>
+              </div>
+
+              <button id="btn-radar-quick-run" class="btn btn-glow btn-block btn-shine" type="button">
+                ⚡ Run Full Pipeline &amp; View Metrics
+              </button>
+            </div>
+          </div>
+
+          <!-- 6 Radial Telemetry Gauges -->
+          <div class="gauges-grid" id="gauges-grid"></div>
+        </div>
+
+        <!-- TAB 1: Dataset Analytics -->
+        <div id="tab-dataset" class="tab-panel">
+          <div class="panel-header glass">
+            <div>
+              <h2>Dataset Overview &amp; Distribution</h2>
+              <p id="dataset-meta" class="muted">Instant interactive Canvas visualizations from dataset telemetry.</p>
+            </div>
+            <div class="panel-controls">
+              <select id="select-dataset-view" class="select-dark">
+                <option value="Weather Event Type Distribution">Weather Event Type Distribution</option>
+                <option value="Severity Distribution">Severity Distribution</option>
+                <option value="Language Coverage">Language Coverage</option>
+                <option value="Region Coverage">Region Coverage</option>
+                <option value="Event vs Severity Matrix">Event vs Severity Matrix</option>
+                <option value="Temperature vs Wind Telemetry">Temperature vs Wind Telemetry</option>
+              </select>
+              <button id="btn-refresh-dataset-chart" class="btn btn-sm btn-cyan" type="button">Render Chart</button>
+            </div>
+          </div>
+
+          <div class="grid-two-col">
+            <div class="card glass chart-card">
+              <div class="chart-wrap">
+                <canvas id="dataset-chart-canvas" width="640" height="360"></canvas>
+              </div>
+            </div>
+            <div class="card glass table-card">
+              <h3>Dataset Preview (Top 10 Rows)</h3>
+              <div id="dataset-preview-wrap" class="table-scroll">
+                <div class="empty-state">Load a dataset or click "Run Full Pipeline" to preview rows.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EDA & NLP -->
+        <div id="tab-eda" class="tab-panel">
+          <div class="panel-header glass">
+            <div>
+              <h2>Exploratory NLP &amp; Linguistic Analysis</h2>
+              <p class="muted">Fast interactive token frequency, POS distribution, bigrams, and adaptive WordCloud.</p>
+            </div>
+            <div class="panel-controls">
+              <select id="select-eda-view" class="select-dark">
+                <option value="Top 20 Frequent Words">Top 20 Frequent Words</option>
+                <option value="Document Length Distribution">Document Length Distribution</option>
+                <option value="POS Tag Frequency">POS Tag Frequency</option>
+                <option value="Top 20 Bigrams">Top 20 Bigrams</option>
+                <option value="Advisory WordCloud">Advisory WordCloud</option>
+              </select>
+              <button id="btn-refresh-eda-chart" class="btn btn-sm btn-amber" type="button">Render EDA</button>
+            </div>
+          </div>
+          <div class="card glass chart-card tall">
+            <div id="eda-chart-wrap" class="chart-wrap">
+              <canvas id="eda-chart-canvas" width="900" height="420"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Model Metrics -->
+        <div id="tab-metrics" class="tab-panel">
+          <div class="panel-header glass">
+            <div>
+              <h2>Classifier Performance &amp; Diagnostics</h2>
+              <p class="muted">Compare RFC, MNB, SVC &amp; Proposed DTCCP with interactive bars, Confusion Matrix &amp; ROC-AUC.</p>
+            </div>
+            <div class="panel-controls">
+              <select id="select-metric-target" class="select-dark">
+                <option value="Weather Event Type">Target: Weather Event Type</option>
+                <option value="Severity">Target: Severity</option>
+              </select>
+              <select id="select-metric-plot" class="select-dark">
+                <option value="Overall Classifier Comparison">Overall Classifier Comparison</option>
+                <option value="Confusion Matrix (Proposed DTCCP)">Confusion Matrix (Proposed DTCCP)</option>
+                <option value="ROC-AUC Curve (Proposed DTCCP)">ROC-AUC Curve (Proposed DTCCP)</option>
+                <option value="Confusion Matrix (RFC)">Confusion Matrix (RFC)</option>
+                <option value="Confusion Matrix (MNB)">Confusion Matrix (MNB)</option>
+                <option value="Confusion Matrix (SVC)">Confusion Matrix (SVC)</option>
+              </select>
+              <button id="btn-refresh-metrics" class="btn btn-sm btn-cyan" type="button">Update View</button>
+            </div>
+          </div>
+
+          <div class="grid-two-col">
+            <div class="card glass table-card">
+              <h3>Evaluation Summary</h3>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Algorithm</th>
+                      <th>Accuracy</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1-Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="metrics-tbody">
+                    <tr><td colspan="5" class="muted-center">Run classifiers or "1-Click Full Pipeline" to view metrics.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card glass chart-card">
+              <div id="metrics-chart-wrap" class="chart-wrap">
+                <canvas id="metrics-chart-canvas" width="640" height="360"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Live & Batch Predictions -->
+        <div id="tab-predict" class="tab-panel">
+          <div class="panel-header glass">
+            <div>
+              <h2>Live Multilingual Advisory &amp; Batch Predictions</h2>
+              <p id="pred-summary-banner" class="muted">Analyze live multilingual text or run 10 built-in cross-lingual test cases.</p>
+            </div>
+            <div class="panel-controls">
+              <a id="btn-download-csv" class="btn btn-sm btn-emerald hidden" href="/api/predict/download" download>
+                ⬇️ Download Predicted CSV
+              </a>
+            </div>
+          </div>
+
+          <div class="card glass composer-card">
+            <div class="composer-top">
+              <label for="live-input-text">Multilingual Weather Bulletin / Query</label>
+              <div class="sample-chips">
+                <span class="chip-label">Samples:</span>
+                <button class="chip" type="button" data-text="Severe cyclonic storm with 135 km/h winds and heavy coastal flooding expected near Odisha coast, India.">🇮🇳 Odisha Cyclone</button>
+                <button class="chip" type="button" data-text="दिल्ली और उत्तर भारत में अगले 48 घंटों में भीषण लू और तापमान 46 डिग्री सेल्सियस से ऊपर जाने की चेतावनी।">🇮🇳 Delhi Heatwave</button>
+                <button class="chip" type="button" data-text="Hurricane warning for Miami, Florida USA with 145 km/h gusts and dangerous storm surge.">🇺🇸 Miami Cyclone</button>
+                <button class="chip" type="button" data-text="Severe arctic cold wave in Chicago, Illinois USA with temperatures dropping to -22C and heavy snow.">🇺🇸 Chicago Cold Wave</button>
+                <button class="chip" type="button" data-text="Alerta roja por lluvias torrenciales e inundaciones repentinas en Houston, Texas.">🇺🇸 Houston Flood</button>
+                <button class="chip" type="button" data-text="రాబోయే 24 గంటల్లో హైదరాబాద్ మరియు తీర ప్రాంతాల్లో భారీ వర్షాలు మరియు ఉరుములతో కూడిన గాలులు వీచే అవకాశం ఉంది.">🇮🇳 Hyderabad Storm</button>
+              </div>
+            </div>
+            <textarea
+              id="live-input-text"
+              rows="3"
+              placeholder="Type or paste a weather advisory in English, Hindi, Telugu, Spanish, French, Tamil, Arabic..."
+            ></textarea>
+            <div class="composer-actions">
+              <span class="muted small">Shortcut: Ctrl + Enter to analyze</span>
+              <div class="btn-group">
+                <button id="btn-clear-live" class="btn btn-sm btn-outline" type="button">Clear</button>
+                <button id="btn-submit-live" class="btn btn-cyan btn-shine" type="button">⚡ Analyze Advisory</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-pred">
+            <div class="card glass table-card">
+              <div class="table-toolbar">
+                <h3>Prediction Results</h3>
+                <input id="pred-search" class="search-input" type="text" placeholder="Filter by ID, language, event, severity..." />
+              </div>
+              <div class="table-scroll">
+                <table class="data-table interactive-rows">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Language</th>
+                      <th>Weather Event</th>
+                      <th>Severity</th>
+                      <th>Input Summary</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pred-tbody">
+                    <tr><td colspan="5" class="muted-center">No predictions yet. Analyze text or run 10 test cases.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card glass detail-card">
+              <h3>Selected Advisory Details</h3>
+              <div id="pred-detail-box" class="detail-box">
+                <div class="empty-state">Click any row to inspect full advisory text &amp; XAI verification.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input-Driven Area Map & Climate Animation Visualizer -->
+          <div class="predict-visual-grid">
+            <div class="card glass visual-card">
+              <div class="panel-header compact">
+                <div>
+                  <h3>Input-Driven Area Map</h3>
+                  <p id="predict-map-subtitle" class="muted">Auto-highlights India, USA, or Global region from your advisory input</p>
+                </div>
+                <div class="map-scope-group" id="predict-scope-group">
+                  <button class="scope-btn active" data-scope="india" type="button">🇮🇳 India</button>
+                  <button class="scope-btn" data-scope="usa" type="button">🇺🇸 USA</button>
+                  <button class="scope-btn" data-scope="global" type="button">🌍 Global</button>
+                </div>
+              </div>
+              <div class="radar-canvas-wrap compact-canvas">
+                <canvas id="predict-map-canvas" width="600" height="300"></canvas>
+              </div>
+            </div>
+
+            <div class="card glass visual-card">
+              <div class="panel-header compact">
+                <div>
+                  <h3>Live Climate Animation</h3>
+                  <p id="predict-climate-subtitle" class="muted">Dynamic atmospheric simulation matching predicted hazard</p>
+                </div>
+                <span id="predict-climate-badge" class="badge badge-extreme">Cyclone • Extreme</span>
+              </div>
+              <div class="radar-canvas-wrap compact-canvas">
+                <canvas id="predict-climate-canvas" width="520" height="300"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Console & Audit Logs -->
+        <div id="tab-console" class="tab-panel">
+          <div class="grid-two-col">
+            <div class="card glass">
+              <div class="panel-header compact">
+                <h3>Live Pipeline Console</h3>
+                <button id="btn-refresh-console" class="btn btn-sm btn-outline" type="button">Refresh</button>
+              </div>
+              <pre id="console-output" class="console-box"></pre>
+            </div>
+            <div class="card glass table-card">
+              <div class="panel-header compact">
+                <h3>MongoDB Prediction Audit History</h3>
+                <button id="btn-load-audit" class="btn btn-sm btn-cyan" type="button">Reload Logs</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Mode</th>
+                      <th>Event</th>
+                      <th>Severity</th>
+                      <th>Language</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-tbody">
+                    <tr><td colspan="5" class="muted-center">No audit logs loaded yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Interactive Chart Tooltip -->
+  <div id="chart-tooltip" class="chart-tooltip hidden" role="status" aria-hidden="true"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/sound_engine.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/climate_maps.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

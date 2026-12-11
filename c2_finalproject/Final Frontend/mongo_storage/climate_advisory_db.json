@@ -1,0 +1,576 @@
+{
+  "advisory_personnel": [
+    {
+      "full_name": "Dr. Ananya Rao",
+      "username": "climate_admin",
+      "email": "ananya.rao@climatehub.org",
+      "station_region": "Tropical Cyclone Hub",
+      "preferred_language": "English",
+      "agency": "IMD",
+      "role": "Climatology Administrator",
+      "password": "a36aef5a11c4073fbe60314fc9df530a9d5f986533594d1f5190742ff9e0e408",
+      "created_at": "2026-12-08T06:19:59.058829+00:00",
+      "_id": "6b17a18ff4a19fcbd16f914f"
+    },
+    {
+      "full_name": "Kiran Sharma",
+      "username": "weather_analyst",
+      "email": "kiran.sharma@climatehub.org",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "Hindi",
+      "agency": "WMO",
+      "role": "Weather Advisory Analyst",
+      "password": "345982ba4e71cf6789b88de67e9b5f769ff011065010a273bae02fee9ccead97",
+      "created_at": "2026-12-08T06:19:59.059830+00:00",
+      "_id": "6b17a18ff4a19fcbd16f9150"
+    },
+    {
+      "full_name": "kallepu soumya",
+      "username": "soumya",
+      "email": "kallepusony13@gmail.com",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "Regional Meteorological Center",
+      "role": "Climatology Administrator",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-08T07:11:57.587454+00:00",
+      "_id": "6b17adbde19ac629de36e522"
+    },
+    {
+      "full_name": "soumya",
+      "username": "kallepu soumya",
+      "email": "kallepu soumya",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "IMD",
+      "role": "Weather Advisory Analyst",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-08T07:12:37.184402+00:00",
+      "_id": "6b17ade5e19ac629de36e523"
+    },
+    {
+      "full_name": "soumya",
+      "username": "sony",
+      "email": "kallepu@gmail.com",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "IMD",
+      "role": "Climatology Administrator",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-09T04:39:12.252254+00:00",
+      "_id": "6b18db70b9d4b06de9f8c45f"
+    },
+    {
+      "full_name": "laya",
+      "username": "sri",
+      "email": "laya@gmail.com",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "IMD",
+      "role": "Weather Advisory Analyst",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-09T04:39:49.778860+00:00",
+      "_id": "6b18db95b9d4b06de9f8c460"
+    },
+    {
+      "full_name": "vishnu",
+      "username": "reddy",
+      "email": "soumya@gmail.com",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "IMD",
+      "role": "Weather Advisory Analyst",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-09T05:15:29.639555+00:00",
+      "_id": "6b18e3f1dc97d94d7902dba9"
+    },
+    {
+      "full_name": "imran",
+      "username": "bhai",
+      "email": "bhai@gmail.com",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "IMD",
+      "role": "Weather Advisory Analyst",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-09T05:28:23.326106+00:00",
+      "_id": "6b18e6f7dc97d94d7902dbaa"
+    },
+    {
+      "full_name": "srija",
+      "username": "srija",
+      "email": "sri@gmail.com",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "IMD",
+      "role": "Climatology Administrator",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-10T09:03:12.105403+00:00",
+      "_id": "6b1a6ad0477342ca52058d9e"
+    },
+    {
+      "full_name": "vishnu",
+      "username": "vishnu",
+      "email": "vishnu@gmail.com",
+      "station_region": "Coastal Observatory",
+      "preferred_language": "English",
+      "agency": "WMO",
+      "role": "Weather Advisory Analyst",
+      "password": "5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5",
+      "created_at": "2026-12-10T15:31:31.566057+00:00",
+      "_id": "6b1ac5d368996ff81d7b61df"
+    }
+  ],
+  "advisory_predictions": [
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "cyclone",
+      "weather_event_type": "Cyclone",
+      "severity": "Moderate",
+      "language": "en",
+      "timestamp": "2026-12-09T05:29:42.549634+00:00",
+      "_id": "6b18e746dc97d94d7902dbab"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-09T05:30:29.592617+00:00",
+      "_id": "6b18e775dc97d94d7902dbac"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "in my village full rain",
+      "weather_event_type": "Flood",
+      "severity": "Severe",
+      "language": "en",
+      "timestamp": "2026-12-09T10:15:49.733464+00:00",
+      "_id": "6b192a55c8498610d20c73a1"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-09T10:16:36.459869+00:00",
+      "_id": "6b192a84c8498610d20c73a2"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "heavy rain",
+      "weather_event_type": "Flood",
+      "severity": "Severe",
+      "language": "English",
+      "timestamp": "2026-12-09T10:16:58.455035+00:00",
+      "_id": "6b192a9ac8498610d20c73a3"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-09T10:17:08.888482+00:00",
+      "_id": "6b192aa4c8498610d20c73a4"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-09T10:19:55.631220+00:00",
+      "_id": "6b192b4bc8498610d20c73a5"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "CSV",
+      "input_summary": "test_weather_advisories_30.csv",
+      "weather_event_type": "Batch",
+      "severity": "30 rows",
+      "language": "English",
+      "timestamp": "2026-12-09T10:20:35.578239+00:00",
+      "_id": "6b192b73c8498610d20c73a6"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "college weather is too cold",
+      "weather_event_type": "Cold Wave",
+      "severity": "Moderate",
+      "language": "en",
+      "timestamp": "2026-12-10T04:52:58.954445+00:00",
+      "_id": "6b1a302ac112736c3f078f5d"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T04:53:17.934480+00:00",
+      "_id": "6b1a303dc112736c3f078f5e"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "CSV",
+      "input_summary": "test_weather_advisories_30.csv",
+      "weather_event_type": "Batch",
+      "severity": "30 rows",
+      "language": "English",
+      "timestamp": "2026-12-10T04:53:52.678184+00:00",
+      "_id": "6b1a3060c112736c3f078f5f"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T04:54:10.906875+00:00",
+      "_id": "6b1a3072c112736c3f078f60"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "CSV",
+      "input_summary": "test_weather_advisories_30.csv",
+      "weather_event_type": "Batch",
+      "severity": "30 rows",
+      "language": "English",
+      "timestamp": "2026-12-10T04:54:35.642148+00:00",
+      "_id": "6b1a308bc112736c3f078f61"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "college surroundings are too cold",
+      "weather_event_type": "Cold Wave",
+      "severity": "Moderate",
+      "language": "English",
+      "timestamp": "2026-12-10T04:55:14.426738+00:00",
+      "_id": "6b1a30b2c112736c3f078f62"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "f\nheavy rainfall near college",
+      "weather_event_type": "Flood",
+      "severity": "Moderate",
+      "language": "en",
+      "timestamp": "2026-12-10T05:01:22.274531+00:00",
+      "_id": "6b1a322203144a7a451a1d4e"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "heavy cold \nnear my \ncollege",
+      "weather_event_type": "Cold Wave",
+      "severity": "Moderate",
+      "language": "en",
+      "timestamp": "2026-12-10T05:07:33.461609+00:00",
+      "_id": "6b1a33955f18547534aa412f"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T05:08:19.313030+00:00",
+      "_id": "6b1a33c35f18547534aa4130"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "CSV",
+      "input_summary": "test_weather_advisories_30.csv",
+      "weather_event_type": "Batch",
+      "severity": "30 rows",
+      "language": "English",
+      "timestamp": "2026-12-10T05:08:48.523198+00:00",
+      "_id": "6b1a33e05f18547534aa4131"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T05:10:06.602750+00:00",
+      "_id": "6b1a342e5f18547534aa4132"
+    },
+    {
+      "username": "bhai",
+      "prediction_mode": "Input",
+      "input_summary": "heavy rainfall near college",
+      "weather_event_type": "Flood",
+      "severity": "Moderate",
+      "language": "English",
+      "timestamp": "2026-12-10T06:17:04.964322+00:00",
+      "_id": "6b1a43e05f18547534aa4133"
+    },
+    {
+      "username": "soumya",
+      "prediction_mode": "Input",
+      "input_summary": "cyclone near college",
+      "weather_event_type": "Cyclone",
+      "severity": "Severe",
+      "language": "en",
+      "timestamp": "2026-12-10T07:04:25.325705+00:00",
+      "_id": "6b1a4ef95ebd62ad91a701c4"
+    },
+    {
+      "username": "Analyst",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T07:05:23.718959+00:00",
+      "_id": "6b1a4f335ebd62ad91a701c5"
+    },
+    {
+      "username": "soumya",
+      "prediction_mode": "CSV",
+      "input_summary": "cross_lingual_weather_advisories.csv",
+      "weather_event_type": "Batch",
+      "severity": "1500 rows",
+      "language": "English",
+      "timestamp": "2026-12-10T07:12:05.043511+00:00",
+      "_id": "6b1a50c55ebd62ad91a701c6"
+    },
+    {
+      "username": "climate_admin",
+      "prediction_mode": "Input",
+      "input_summary": "Severe cyclonic storm with 135 km/h winds",
+      "weather_event_type": "Cyclone",
+      "severity": "Extreme",
+      "language": "Multilingual (Local DTCCP)",
+      "timestamp": "2026-12-10T08:48:11.735695+00:00",
+      "_id": "6b1a674bcb47b74a06218b34"
+    },
+    {
+      "username": "Analyst",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "70.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T08:48:13.918184+00:00",
+      "_id": "6b1a674dcb47b74a06218b35"
+    },
+    {
+      "username": "climate_admin",
+      "prediction_mode": "Input",
+      "input_summary": "snowfall",
+      "weather_event_type": "Cyclone",
+      "severity": "Moderate",
+      "language": "Multilingual (Local DTCCP)",
+      "timestamp": "2026-12-10T08:53:21.572219+00:00",
+      "_id": "6b1a6881477342ca52058d9c"
+    },
+    {
+      "username": "Analyst",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T08:56:02.938695+00:00",
+      "_id": "6b1a6922477342ca52058d9d"
+    },
+    {
+      "username": "sri",
+      "prediction_mode": "Input",
+      "input_summary": "heavy rainfall near college",
+      "weather_event_type": "Flood",
+      "severity": "Moderate",
+      "language": "en",
+      "timestamp": "2026-12-10T09:06:38.204727+00:00",
+      "_id": "6b1a6b9ee35d715e90563aac"
+    },
+    {
+      "username": "sri",
+      "prediction_mode": "CSV",
+      "input_summary": "test_weather_advisories_30.csv",
+      "weather_event_type": "Batch",
+      "severity": "30 rows",
+      "language": "English",
+      "timestamp": "2026-12-10T09:07:13.481732+00:00",
+      "_id": "6b1a6bc1e35d715e90563aad"
+    },
+    {
+      "username": "Analyst",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T09:08:35.147431+00:00",
+      "_id": "6b1a6c13e35d715e90563aae"
+    },
+    {
+      "username": "Analyst",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T09:09:58.492823+00:00",
+      "_id": "6b1a6c66e35d715e90563aaf"
+    },
+    {
+      "username": "sony",
+      "prediction_mode": "Input",
+      "input_summary": "snowfall",
+      "weather_event_type": "Cold Wave",
+      "severity": "Moderate",
+      "language": "en",
+      "timestamp": "2026-12-10T09:28:49.168105+00:00",
+      "_id": "6b1a70d1c7adf820aa038df8"
+    },
+    {
+      "username": "sony",
+      "prediction_mode": "Input",
+      "input_summary": "రాబోయే 24 గంటల్లో హైదరాబాద్ మరియు తీర ప్రాంతాల్లో భారీ వర్షాలు మరియు ఉరుములతో కూడిన గాలులు వీచే అవకాశం ఉంది.",
+      "weather_event_type": "Thunderstorm",
+      "severity": "Severe",
+      "language": "Telugu",
+      "timestamp": "2026-12-10T09:29:05.858836+00:00",
+      "_id": "6b1a70e1c7adf820aa038df9"
+    },
+    {
+      "username": "sony",
+      "prediction_mode": "Input",
+      "input_summary": "Severe cyclonic storm with 135 km/h winds and heavy coastal flooding expected near Odisha coast, India.",
+      "weather_event_type": "Cyclone",
+      "severity": "Extreme",
+      "language": "English",
+      "timestamp": "2026-12-10T09:37:06.121839+00:00",
+      "_id": "6b1a72c2c7adf820aa038dfa"
+    },
+    {
+      "username": "sony",
+      "prediction_mode": "Input",
+      "input_summary": "Hurricane warning for Miami, Florida USA with 145 km/h gusts and dangerous storm surge.",
+      "weather_event_type": "Cyclone",
+      "severity": "Extreme",
+      "language": "English",
+      "timestamp": "2026-12-10T09:37:16.272735+00:00",
+      "_id": "6b1a72ccc7adf820aa038dfb"
+    },
+    {
+      "username": "sony",
+      "prediction_mode": "Input",
+      "input_summary": "Severe arctic cold wave in Chicago, Illinois USA with temperatures dropping to -22C and heavy snow.",
+      "weather_event_type": "Cold Wave",
+      "severity": "Extreme",
+      "language": "Multilingual (Local DTCCP)",
+      "timestamp": "2026-12-10T09:37:36.713577+00:00",
+      "_id": "6b1a72e0c7adf820aa038dfc"
+    },
+    {
+      "username": "sony",
+      "prediction_mode": "Input",
+      "input_summary": "Alerta roja por lluvias torrenciales e inundaciones repentinas en Houston, Texas.",
+      "weather_event_type": "Flood",
+      "severity": "Extreme",
+      "language": "Multilingual (Local DTCCP)",
+      "timestamp": "2026-12-10T09:37:51.929895+00:00",
+      "_id": "6b1a72efc7adf820aa038dfd"
+    },
+    {
+      "username": "sony",
+      "prediction_mode": "Input",
+      "input_summary": "Hurricane warning for Miami, Florida USA with 145 km/h gusts and dangerous storm surge.",
+      "weather_event_type": "Cyclone",
+      "severity": "Severe",
+      "language": "en",
+      "timestamp": "2026-12-10T09:38:11.420523+00:00",
+      "_id": "6b1a7303c7adf820aa038dfe"
+    },
+    {
+      "username": "srija",
+      "prediction_mode": "Input",
+      "input_summary": "Alerta roja por lluvias torrenciales e inundaciones repentinas en Houston, Texas.",
+      "weather_event_type": "Flood",
+      "severity": "Extreme",
+      "language": "Spanish",
+      "timestamp": "2026-12-10T10:29:50.520625+00:00",
+      "_id": "6b1a7f1e6fa9b3a36589ffa3"
+    },
+    {
+      "username": "Analyst",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "100.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T10:32:58.909888+00:00",
+      "_id": "6b1a7fda6fa9b3a36589ffa4"
+    },
+    {
+      "username": "srija",
+      "prediction_mode": "Input",
+      "input_summary": "రాబోయే 24 గంటల్లో హైదరాబాద్ మరియు తీర ప్రాంతాల్లో భారీ వర్షాలు మరియు ఉరుములతో కూడిన గాలులు వీచే అవకాశం ఉంది.",
+      "weather_event_type": "Thunderstorm",
+      "severity": "Severe",
+      "language": "Telugu",
+      "timestamp": "2026-12-10T10:42:43.145603+00:00",
+      "_id": "6b1a82236fa9b3a36589ffa5"
+    },
+    {
+      "username": "Analyst",
+      "prediction_mode": "TestCases",
+      "input_summary": "10 test cases",
+      "weather_event_type": "Batch",
+      "severity": "90.0%",
+      "language": "English",
+      "timestamp": "2026-12-10T15:35:22.780255+00:00",
+      "_id": "6b1ac6ba68996ff81d7b61e0"
+    },
+    {
+      "username": "vishnu",
+      "prediction_mode": "Input",
+      "input_summary": "heavy rainfall in warangal",
+      "weather_event_type": "Cold Wave",
+      "severity": "Moderate",
+      "language": "Multilingual (Local DTCCP)",
+      "timestamp": "2026-12-10T15:37:07.252672+00:00",
+      "_id": "6b1ac72368996ff81d7b61e1"
+    },
+    {
+      "username": "vishnu",
+      "prediction_mode": "CSV",
+      "input_summary": "predicted_weather_advisories.csv",
+      "weather_event_type": "Batch",
+      "severity": "30 rows",
+      "language": "English",
+      "timestamp": "2026-12-10T15:46:23.612167+00:00",
+      "_id": "6b1ac94fefa93b9caecd1104"
+    },
+    {
+      "username": "sri",
+      "prediction_mode": "CSV",
+      "input_summary": "predicted_weather_advisories.csv",
+      "weather_event_type": "Batch",
+      "severity": "30 rows",
+      "language": "English",
+      "timestamp": "2026-12-10T16:17:28.967226+00:00",
+      "_id": "6b1ad0985b905820882ddb7c"
+    }
+  ]
+}
